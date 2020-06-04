@@ -1,4 +1,4 @@
-[This wiki is outdated so some of the content may not be aligned with the latest version of Gemini. @yhoonkim will update as soon as I finish his general exam.]
+*This wiki is outdated so some of the content may not be aligned with the latest version of Gemini. @yhoonkim will update as soon as I finish his general exam.*
 
 # _Gemini_: A Grammar and Recommender System for Animated Transitions
 _Gemini_  is a declarative high-level grammar of animated transitions between Vega/Vega-Lite visualizations. Gemini is designed to be:
