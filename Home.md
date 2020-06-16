@@ -33,7 +33,7 @@ await anim.play(targetElm);
 }
 ```
 
-### [Timeline & Block](timeline-block)
+### [Timeline & Block](timeline-&-block)
 
 Gemini conducts the animation by following the `timeline`. It takes a block, which is a group of synchronized/concatenated steps or a single step.
 
