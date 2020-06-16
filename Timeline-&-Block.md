@@ -5,10 +5,9 @@ let spec = {
   ...
 }
 ```
-Gemini conducts each step of the transition by following `timeline`. It takes a block, which is a group of synchronized/concatenated steps or a single step.
+Gemini conducts the animation by following `timeline`. It takes a block, which is a group of synchronized/concatenated steps or a single step.
 
-
-## `block`
+# `block`
 ```js
 let syncBlcok = {
   "sync": [ ...steps_to_be_synchronized ],
@@ -17,24 +16,23 @@ let syncBlcok = {
 
 let concatBlock = {
   "concat": [ ...steps_to_be_played_consecutively ],
-  "autoScaleOrder": [ ... ]
+  "autoScaleOrder": [ ... ] // optional (default is undefined)
 }
 
-let step = {
-  "component": { ... },
-  "change": { ... },
-  "timing": { ... }
-}
+let singleStepBlock = step;
 ```
 
-`block` is a group of synchronized/concatenated steps or a single [step](step). Here is an example of nesting the block to compose a nuanced timeline.
+`block` is a group of synchronized/concatenated steps or a single [step](step). Here is an example block composing five steps (`A`,`B`,`C`,`D`,`E`).
 
 ```js
 let timeline = {
   "sync": [
     A,
     {
-      "sync": [ { "concat": [B, C] }, D ],
+      "sync": [ 
+        { "concat": [B, C] }, 
+        D 
+      ],
       "anchor": "end"
     },
     E
@@ -43,18 +41,18 @@ let timeline = {
 
 /*
 The order of the execution will like this:
-|A ---|
-|B------|---C|
-    |-------D|
-|E ---|
+|--A--|
+|---B---|--C--|
+    |----D----|
+|----E----|
 */
 ```
 
-### `autoScaleOrder`
+## `autoScaleOrder`
 
-When a scale changes guides and marks in separate steps, we have to consider if the marks exceed the scales of the guide. For example, imagine a transition of a bar representing 70 with the axis of `[0, 80]` to 40 with `[0, 50]` axis. If the axis decreases before the bar decreases, the 70-long bar might exceed the axis.
+When a scale changes guide components (e.g., axes and legends) and marks with separate steps, we have to consider if the marks exceed the scales of the guides. For example, imagine a transition of a bar chart where a bar representing 70 with `[0, 80]` axis changes to 40 with `[0, 50]` axis. If the axis decreases before the bar decreases, the 70-long bar might exceed the axis. As a result, the animation authors need to modify the order depending on scales and data chagnes.
 
-However, there are situations when data changes are unpredictable. For example, when using live data, or when customers import their own data. For these cases, `resolve.autoScaleOrder` of the concat blocks enables Gemini to search the order to avoid the exceeding problem.
+However, there are situations when data changes are unpredictable. For example, when using live data, or when customers import their own data. For these cases, `autoScaleOrder` of the concat blocks enables Gemini to search the order to avoid the exceeding problem.
 
 ```js
 let concatBlock = {
@@ -64,3 +62,5 @@ let concatBlock = {
 ```
 
 It takes an array of the names of the mark components that should be investigated if they exceed the scale or not.
+
+//Todo hashtag to point the example
