@@ -5,18 +5,19 @@ let spec = {
   ...
 }
 ```
-Gemini conducts the animation by following `timeline`. It takes a block, which is a group of synchronized/concatenated steps or a single step.
+Gemini conducts the animation by following `timeline`. It takes a block, which is a group of synchronized/concatenated steps or [a single step](step).
 
 # `block`
 ```js
 let syncBlcok = {
   "sync": [ ...steps_to_be_synchronized ],
-  "anchor": "start" // or "end" (defulat is "start")
+  "anchor": "start" // or "end" (defulat is "start"). It decides the anchors to synchronzie
 }
 
 let concatBlock = {
   "concat": [ ...steps_to_be_played_consecutively ],
-  "autoScaleOrder": [ ... ] // optional (default is undefined)
+  "autoScaleOrder": [ ... ], // optional (default is undefined)
+  "enumerator": enumeratorName // optional
 }
 
 let singleStepBlock = step;
@@ -63,3 +64,6 @@ let concatBlock = {
 
 It takes an array of the names of the mark components that should be investigated if they exceed the scale or not. Here is [an example](https://uwdata.github.io/gemini-editor/#autoScaleOrder-A). 
 
+## `enumerator`
+
+The concat block can specify an [enumerator](enumerator) to repeat the defined sub-blocks with enumerated filtering values. It takes name (string) of the corresponding enumerator of enumerators.
