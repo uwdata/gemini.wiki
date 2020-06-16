@@ -1,5 +1,7 @@
 # Staggering
 
+(See some examples [here](https://uwdata.github.io/gemini-editor/#staggering))
+
 ```js
 let staggering = {
   "name": "an_user_defined_name",
