@@ -61,6 +61,5 @@ let concatBlock = {
 }
 ```
 
-It takes an array of the names of the mark components that should be investigated if they exceed the scale or not.
+It takes an array of the names of the mark components that should be investigated if they exceed the scale or not. Here is [an example](https://uwdata.github.io/gemini-editor/#autoScaleOrder-A). 
 
-//Todo hashtag to point the example
