@@ -4,10 +4,13 @@
 let step = {
   "component": { ... },
   "change": { ... },
-  "timing": { ... }
+  "timing": { ... },
+  "enumerator": enumeratorName
 }
 ```
-Steps are units composing the whole transitions. Each of them represents the _change_ of the graphic _component_ (e.g., axis, legends, and data marks) with _timing_ (e.g., duration, delay).
+Steps are units composing the whole transitions. Each of them represents the _change_ of the graphic _component_ (e.g., axis, legends, and data marks) with _timing_ (e.g., duration, delay). 
+
+[Enumerator](enumerator) make the step repeat with new filtering values. It takes `name` (string) of the corresponding enumerator of `enumerators`. 
 
 ## Component
 ```js
@@ -29,10 +32,9 @@ let step = {
   "change": {
     "data": { ... },
     "encode": { ... },
-    "scale": [ "x", ... ],
+    "scale": { ... },
     "marktype": true, // or false
-    "signal": [ ... ],
-    "enumerator": enumeratorName
+    "signal": [ ... ]
   }
 
 }
@@ -42,10 +44,10 @@ let step = {
 | ------ | ----------- | ------ |
 | `data` | Object | See [Data](#data) Subsection |
 | `encode` | Object | See [Encode](#encode) Subsection |
-| `scale`| Bool / Array | Change the scales of the marks. It takes the names of the scales to change. `false` will prevent the change. `true` is the default that will change all the scales that are applied. |
+| `scale`| Object / Bool / Array | See [Scale](#scale) Subsection |
 | `marktype`| Bool | Change the marktype of the components. Unspecified `marktype` will use the default (`true`) values.  |
 | `signal`| Bool / Array | Change the signals used in the encoding of the marks. `false` will change none of the signals. `true` is the default which will change every signal. |
-| `enumerator` | String | Enumerate the changes of the data. It takes `name` (string) of the corresponding enumerator of `enumerators`. |
+
 | `sameDomain` | Bool | _(Only work with `axis` components.)_ `true`/`false` indicates that the domain unit of the axis will be the same/different. If the domain unit is the same, the axis will be animated to change its scale gradually. If not, it will be animated by fading out and in. |
 
 ### Data
@@ -102,6 +104,10 @@ let step = {
 - `update`: The defaults are the values from the start and the end visualizations.
 - `enter`, `end`: The default are the same as the `update` except for `opacity`. The `exit.opacity` and `enter.initial.opacity` is `{"value": 0}`.
 
+### Scale
+
+Change the scales of the marks. It takes the names of the scales to change. `false` will prevent the change. `true` is the default that will change all the scales that are applied.
+
 ## Timing
 
 ```js
@@ -122,3 +128,4 @@ let step = {
 | `delay` | Number / Object | The duration of the step. It can be a number (milliseconds) or an object specifying the ratio to `totalDuration` in the root. (e.g., `{"ratio": 0.3}`) Default is 0.|
 | `ease` | String | Name of the ease function. The default is `"cubic"`. (see https://github.com/d3/d3-ease) |
 | `staggering` | String | Stagger the changes of the marks. It takes `name` (string) of the corresponding staggering object in `staggerings`. |
+
