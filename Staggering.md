@@ -1,7 +1,5 @@
 # Staggering
 
-(See some examples [here](https://uwdata.github.io/gemini-editor/#staggering))
-
 ```js
 let staggering = {
   "name": "an_user_defined_name",
@@ -14,7 +12,7 @@ let staggering = {
 
 ```
 
-The staggering a technique, which gives an individual delay to each mark, is usually exploited to limit the number of moving marks and reduce the overlaps between them. Upon these purposes, we allow staggerings to group the movements of the marks by data fields.
+The staggering technique, which gives an individual delay to each mark, is usually exploited to limit the number of moving marks and reduce the overlaps between them. Upon these purposes, we allow staggerings to group the movements of the marks by data fields. See some examples [here](https://uwdata.github.io/gemini-editor/#staggering).
 
 
 | Property | Type | Description |
