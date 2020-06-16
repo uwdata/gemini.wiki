@@ -18,8 +18,9 @@ let anim = await gemini.animate(
   eVis, // a Vega spec (JSON) of the end visualization
   gemSpec // a Gemini spec (JSON) 
 );
-await vegaEmbed(target, globalThis.vgSpecs[i], {renderer: "svg", actions: false});
-await anim.play();
+//The start visualization should be embedded in the SVG format to play the animation.
+await vegaEmbed(targetElm, sVis, {renderer: "svg"});
+await anim.play(targetElm);
 ```
 
 ### The Gemini Grammar
