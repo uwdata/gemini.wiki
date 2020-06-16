@@ -48,8 +48,6 @@ let step = {
 | `marktype`| Bool | Change the marktype of the components. Unspecified `marktype` will use the default (`true`) values.  |
 | `signal`| Bool / Array | Change the signals used in the encoding of the marks. `false` will change none of the signals. `true` is the default which will change every signal. |
 
-| `sameDomain` | Bool | _(Only work with `axis` components.)_ `true`/`false` indicates that the domain unit of the axis will be the same/different. If the domain unit is the same, the axis will be animated to change its scale gradually. If not, it will be animated by fading out and in. |
-
 ### Data
 
 ```js
@@ -62,7 +60,7 @@ let data = {
 // when using the defaults, it is the same as the below:
 data = [ "field1", "field2", ... ]
 ```
-_(Only work with `mark` components.)_ Control the data changes of mark components. When data change, Gemini join the corresponding data sets and return into three sets (same as D3): enter (inserted data), exit (removed data), and update.
+_(Only work with `mark` components.)_ Control the data changes of mark components. When data change, Gemini join the corresponding data sets and return into three sets (same as D3): enter (inserted data), exit (removed data), and update. [Here](https://uwdata.github.io/gemini-editor/#scatterPlot) is an example.
 
 | Property  | Type | Description |
 | ------ | ----------- | ------ |
@@ -72,7 +70,7 @@ _(Only work with `mark` components.)_ Control the data changes of mark component
 
 ### Encode
 ```js
-let encode ={
+let encode = {
   "update": {
     "x": { ... },
     ...
@@ -86,27 +84,40 @@ let encode ={
 
 Only `enter` set can take `initial` property to manually set the initial value of the newly entered data. If it is not specified, Gemini will use default initial values.
 
-Here is an example step that interpolates the newly introduced marks' `x` attribute from 0 to its final values while fading in (increasing `opacity` by the default).
-```js
-let step = {
-  "component": {"mark": "a_mark"},
-  "change": {
-    "data": ["id"],
-    "encode": {
-      "enter": {
-        "initial": {"x": {"value": 0}}
-      }
-    }
-  }
-}
-```
+[Here](https://uwdata.github.io/gemini-editor/#introducing-bars) is an example step that interpolates the newly introduced marks' `y` attribute from 0 to its final values while fading in (increasing `opacity` by the default).
+
 #### Default Values
 - `update`: The defaults are the values from the start and the end visualizations.
 - `enter`, `end`: The default are the same as the `update` except for `opacity`. The `exit.opacity` and `enter.initial.opacity` is `{"value": 0}`.
 
 ### Scale
 
-Change the scales of the marks. It takes the names of the scales to change. `false` will prevent the change. `true` is the default that will change all the scales that are applied.
+```js
+// for marks and legends
+let scale = [ "x", ... ];
+// or
+scale = {
+  "x": { "data": __use_new_data_to_calculate_scale__ }, // (default: true)
+  ...
+};
+```
+Since mark and legend components can use multiple scales, users can specify which scale to change by providing an array of the scale names. `false` prevents the all scale change. `true` is the default that change all the scales that are applied.
+
+If the scale change is defined as an object, users can specify whether the new scale will be calculated by the new data or the existing old data. [Here](https://uwdata.github.io/gemini-editor/#sortWithFilter) is an example using `data`, where it sets `data` as `false` to maintain the y-scale to have all nominal values while being changed (sorted).
+
+```js
+// for the axis step
+let axisScale = { 
+  "domainDimension": "same", // or "diff" (default: gemini automatically infers)
+  "data": __use_new_data_to_calculate_scale__ // (default: true)
+};
+```
+Since axes use only one scale, it only can specify whether change or not. `false` prevents the change, and `true` (default) changes.   
+
+Using `domainDimension`, users can indicate that the domain dimension (e.g., cm, kg, the number of data, ...) of the axis will be the same/different. If the domain unit is the same, the axis will be animated to change its scale gradually. If not, it will be animated by fading.
+
+Similar as in the mark and legend scale changes, `data` specify  whether the new scale will be calculated by the new data or the existing old data. 
+
 
 ## Timing
 
