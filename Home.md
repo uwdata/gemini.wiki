@@ -1,45 +1,40 @@
-*This wiki is outdated so some of the content may not be aligned with the latest version of Gemini. @yhoonkim will update as soon as I finish his general exam.*
-
-# _Gemini_: A Grammar and Recommender System for Animated Transitions
-_Gemini_  is a declarative high-level grammar of animated transitions between Vega/Vega-Lite visualizations. Gemini is designed to be:
+# _Gemini_: A Grammar and Recommender System for Animated Transitions between Vega/Vega-Lite visualizations
+_Gemini_ provides a declarative high-level grammar for the animated transitions and recommendations for the given transitions (= the start and end visualizations). We designed the Gemini grammar to be:
 
 - __Expressive__ so that people/systems can easily try various animation designs.
-- __Readable & Re-usable__ to facilitate editing/writing the animations.
 - __Systematically Generatable__ to enable systems (or program) to animate.
-
-## Related Tools of Animated Transitions
-- D3: less declarative, higher expressivity, lower-level
-- ggAnimate: less declarative, lower expressivity (fixed-encoding)
-- dataClip: declarative (template-based), lower expressivity (template-based)
-
-*Gemini wants to be higher-level than D3 while keeping more expressiveness than ggAnimate or dataClip.
-
+- __Readable & Re-usable__ to facilitate editing/writing the animations.
 
 ## Playground with Some Examples!
-- https://yhoonkim.github.io/gemini/editor/
-
+- https://uwdata.github.io/gemini-editor/
 
 ***
 ## Overview of Gemini
 ```js
-gemini.animate(
+// First, make sure that Vega/Vega-Lite/Vega-Embed and Gemini are imported.
+
+let anim = await gemini.animate(
   sVis, // a Vega spec (JSON) of the start visualization
   eVis, // a Vega spec (JSON) of the end visualization
-  {
-    "timeline": block,
-    "staggerings": [staggering, ...],
-    "enumerators": [enumerator, ...]
-  }
+  gemSpec // a Gemini spec (JSON) 
 );
+await vegaEmbed(target, globalThis.vgSpecs[i], {renderer: "svg", actions: false});
+await anim.play();
 ```
 
-### `sVis` and `eVis`
+### The Gemini Grammar
+```js
+{
+  "timeline": block,
+  "staggerings": [ ... ],
+  "enumerators": [ ... ],
+  "totalDuration": __number__ // optional
+}
+```
 
-Gemini animates the transitions between two Vega visualizations (`sVis` and `eVis`) provided by the first two arguments. All the differences are automatically derived from comparing these two visualizations.
+### [Timeline & Block](timeline-block)
 
-### [Timeline](timeline)
-
-Gemini conducts the animation by following `timeline`. It takes a block, which is a group of syncrhonized/concatenated steps or a single step.
+Gemini conducts the animation by following the `timeline`. It takes a block, which is a group of synchronized/concatenated steps or a single step.
 
 ### [Step](step)
 
@@ -63,4 +58,4 @@ const recommendations = gemini.recommend(
 
 console.log(recommendations.gemSpecs)
 ```
-Leveraging the declarativeness of Gemini grammar, the current version of Gemini library provides a basic animation design recommendation feature. It returns a set of Gemini specifications for the animated transition between the start and the end. You can start your animation design by taking and customizing one of the recommendations.
+Leveraging the declarative-ness of the Gemini grammar, Gemini recommend animation designs for a given transition (start and end Vega visualizations) and user-specified options. The recommendation is a set of Gemini specifications so that animation authors can start their authoring by taking and customizing one of the recommendations.
