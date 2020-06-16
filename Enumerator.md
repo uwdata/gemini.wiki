@@ -24,7 +24,7 @@ Users can specify the enumerator for the steps so that the steps visit multiple 
 | `stepSize` | Number | When the filter's value is numeric, it enumerates the value with this step. |
 | `values` | Array | Enumerating values for the filter it should include the start and end values.|
 
-There are two ways to apply enumerator.
+There are two ways to apply enumerator. ([Here](https://uwdata.github.io/gemini-editor/#enumerator2) are examples.)
 
 ## Enumerator in a Step
 ```js
@@ -32,8 +32,8 @@ let spec = {
   "timeline": [
     {
       "component": {"mark": "marks"},
-      "change": {"enumerator": "alongYears"},
-      "timing": {"duration": 1000}
+      "timing": {"duration": 1000},
+      "enumerator": "alongYears"
     }
   ],
   "enumerators": [ {"name": "alongYears", "filter": "year", "stepSize": 1} ]
