@@ -2,15 +2,15 @@
 
 ```js
 let step = {
-  "component": { ... },
-  "change": { ... },
-  "timing": { ... },
-  "enumerator": enumeratorName
+  "component": { ... }, 
+  "change": { ... }, //default: change all from the start state to the end state)
+  "timing": { ... }, 
+  "enumerator": enumeratorName //optional
 }
 ```
 Steps are units composing the whole transitions. Each of them represents the _change_ of the graphic _component_ (e.g., axis, legends, and data marks) with _timing_ (e.g., duration, delay). 
 
-[Enumerator](enumerator) make the step repeat with new filtering values. It takes `name` (string) of the corresponding enumerator of `enumerators`. 
+A step can specify [`enumerator`](enumerator) to repeat with new filtering values. It takes `name` (string) of the corresponding enumerator of `enumerators`. 
 
 ## Component
 ```js
