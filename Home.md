@@ -1,4 +1,4 @@
-# _Gemini_: A Grammar and Recommender System for Animated Transitions between Vega/Vega-Lite visualizations
+# _Gemini_: A Grammar and Recommender System for Animated Transitions
 _Gemini_ provides a declarative high-level grammar for the animated transitions and recommendations for the given transitions (= the start and end visualizations). We designed the Gemini grammar to be:
 
 - __Expressive__ so that people/systems can easily try various animation designs.
